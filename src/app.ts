@@ -1,7 +1,7 @@
 import Logger from './modules/logger.js'
+import { createDirectoryIndexMiddleware } from './modules/directoryIndex.js'
 import express from 'express'
 import config from 'config';
-import serveIndex from 'serve-index';
 import auth from 'basic-auth'
 import cors from 'cors'
 
@@ -18,18 +18,16 @@ if (!config.has("publicDirectories")) {
 }
 
 // Setup Authentication
-if (config.has('credentials')) {
-    let credentials = config.get('credentials')
-	if (credentials !== false) {
-		app.use(function (request, response, next) {
-			var user = auth(request)
-			if (!user || !credentials.name || credentials.password !== user.pass) {
-				response.set('WWW-Authenticate', `Basic realm="${credentials.realm}"`)
-				return response.status(401).send()
-			}
-			return next()
-		})
-	}
+const credentials = config.has('credentials') ? config.get('credentials') : false;
+if (credentials !== false) {
+	app.use(function (request, response, next) {
+		var user = auth(request)
+		if (!user || !credentials.name || credentials.password !== user.pass) {
+			response.set('WWW-Authenticate', `Basic realm="${credentials.realm}"`)
+			return response.status(401).send()
+		}
+		return next()
+	})
 }
 
 // Set headers Expire 
@@ -45,20 +43,7 @@ for (let directory of config.get("publicDirectories")) {
     app.use(
         directory["urlPath"],
         express.static(directory["localPath"]),
-        serveIndex(directory["localPath"], {
-            'icons': true,
-            'stylesheet': './public/style.css',
-            "filter": (filename, index, files, dir) => {
-                if (dir.indexOf("/@") !== -1) {
-                    return false
-                }
-                if (filename.indexOf("@") == 0) {
-                    return false
-                }
-                return true
-            },
-            'view':'details'
-        })
+        createDirectoryIndexMiddleware(directory["localPath"], credentials)
     )
 }
 

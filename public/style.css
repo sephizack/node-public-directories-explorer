@@ -99,11 +99,105 @@
     background: #ffff4f;
     border-color: #E9DC51;
   }
-  #search {
-    display: block;
+  #controls {
     position: fixed;
     top: 20px;
     right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+  }
+  #get-all-links {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 32px;
+    border: 1px solid #ccc;
+    background: rgba(255, 255, 255, 0.85);
+    color: #555;
+    font: 13px "Helvetica Neue", Arial, sans-serif;
+    cursor: pointer;
+    opacity: 0.85;
+    -webkit-transition: opacity ease 0.2s, background ease 0.2s, border-color ease 0.2s;
+    -moz-transition: opacity ease 0.2s, background ease 0.2s, border-color ease 0.2s;
+    transition: opacity ease 0.2s, background ease 0.2s, border-color ease 0.2s;
+  }
+  #get-all-links:hover,
+  #get-all-links:focus {
+    opacity: 1.0;
+    background: #fff;
+    border-color: #999;
+    color: #2e2e2e;
+  }
+  #get-all-links:active {
+    background: #ece9e9;
+  }
+  #wget-hint {
+    width: 90%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    padding: 10px 14px;
+    border-radius: 5px;
+    border: 1px solid #d5d2d2;
+    background: rgba(255, 255, 255, 0.85);
+    color: #343434;
+  }
+  #wget-hint.hidden {
+    display: none;
+  }
+  .wget-hint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  #close-wget-hint {
+    border: none;
+    background: transparent;
+    color: #777;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  #close-wget-hint:hover {
+    color: #2e2e2e;
+  }
+  .wget-hint-command {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #wget-command {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: #2b2b2b;
+    color: #f4f4f4;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    user-select: all;
+  }
+  #copy-wget {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #555;
+    font: 12px "Helvetica Neue", Arial, sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #copy-wget:hover,
+  #copy-wget:focus {
+    border-color: #999;
+    color: #2e2e2e;
+  }
+  #search {
+    display: block;
     width: 90px;
     -webkit-transition: width ease 0.2s, opacity ease 0.4s;
     -moz-transition: width ease 0.2s, opacity ease 0.4s;
@@ -188,6 +282,38 @@
       font-size: 13px;
       line-height: 16px;
       padding: 0;
+    }
+    #controls {
+      position: static;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+    }
+    #get-all-links {
+      width: 100%;
+      font-size: 1.8em;
+      line-height: 1.8em;
+      border-radius: 0;
+      border: 0;
+      border-bottom: 1px solid #cacaca;
+      padding: 10px;
+      text-align: center;
+    }
+    #wget-hint {
+      width: 100%;
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      margin-bottom: 0;
+    }
+    .wget-hint-command {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    #copy-wget {
+      font-size: 1.2em;
+      padding: 10px;
     }
     #search {
       position: static;
