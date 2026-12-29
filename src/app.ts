@@ -32,8 +32,8 @@ if (credentials !== false) {
 
 // Set headers Expire 
 app.use((req, res, next) => {
-    res.setHeader('Cache-Control', 'public, max-age=31536000');
-    res.setHeader('Expires', new Date(Date.now() + 31536000000).toUTCString());
+    res.setHeader('Cache-Control', 'no-cache');
+    // res.setHeader('Expires', new Date(Date.now() + 31536000000).toUTCString());
     next();
 });
 
