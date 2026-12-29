@@ -8,6 +8,7 @@ import { buildWgetCommand, createDirectoryIndexMiddleware } from '../src/modules
 
 interface MockAnchor {
     href: string;
+    pathname: string;
     attrs: Record<string, string>;
     textContent: string;
     nameText: string;
@@ -44,6 +45,7 @@ function parseAnchorsFromFilesList(html: string, origin: string): MockAnchor[] {
         const attrs: Record<string, string> = { href, class: className, title };
         anchors.push({
             href: `${origin}${href}`,
+            pathname: href,
             attrs,
             textContent: `${nameText}${sizeText}${dateText}`,
             nameText,
@@ -235,7 +237,10 @@ describe('Directory template Get all links button', () => {
         fs.mkdirSync(path.join(tmpDir, 'only-folders', 'nested'));
         fs.writeFileSync(path.join(tmpDir, 'my movie.mp4'), 'video');
         fs.writeFileSync(path.join(tmpDir, 'readme.txt'), 'hello');
+        fs.writeFileSync(path.join(tmpDir, 'empty.txt'), '');
         fs.writeFileSync(path.join(tmpDir, 'notes.directory'), 'not a dir');
+        fs.symlinkSync(path.join(tmpDir, 'subdir'), path.join(tmpDir, 'symlink-dir'));
+        fs.symlinkSync(path.join(tmpDir, 'missing-target'), path.join(tmpDir, 'broken-link'));
         fs.writeFileSync(path.join(tmpDir, 'subdir', 'child.zip'), 'zip');
 
         const app = express();
@@ -295,13 +300,14 @@ describe('Directory template Get all links button', () => {
         expect(downloads[0].filename).toBe('urls.txt');
         const lines = downloads[0].content.trim().split('\n');
         expect(lines).toEqual([
+            `${origin}/files/empty.txt`,
             `${origin}/files/my%20movie.mp4`,
             `${origin}/files/notes.directory`,
             `${origin}/files/readme.txt`,
         ]);
 
         expect(wgetHint.getAttribute('class')).not.toContain('hidden');
-        expect(wgetSummary.textContent).toContain('3 links');
+        expect(wgetSummary.textContent).toContain('4 links');
         expect(wgetCommandEl.textContent).toBe(
             'wget --auth-no-challenge --user="nassephi" --ask-password -P downloads -i urls.txt'
         );

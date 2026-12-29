@@ -57,14 +57,14 @@
         if (link.getAttribute('title') === '..') return true;
         var nameEl = link.querySelector('.name');
         if (nameEl && nameEl.textContent === '..') return true;
-        var classes = (link.getAttribute('class') || '').split(/\s+/);
-        if (classes.indexOf('icon-directory') !== -1) {
-          var sizeEl = link.querySelector('.size');
-          if (!sizeEl || sizeEl.textContent.trim() === '') {
-            return true;
-          }
+        if (link.pathname && link.pathname.slice(-1) === '/') return true;
+        var sizeEl = link.querySelector('.size');
+        if (sizeEl) {
+          var sizeText = sizeEl.textContent.trim();
+          return sizeText === '' || sizeText === '-';
         }
-        return false;
+        var classes = (link.getAttribute('class') || '').split(/\s+/);
+        return classes.indexOf('icon-directory') !== -1;
       }
 
       function matchesSearch(link, query) {
